@@ -1,0 +1,47 @@
+mysql:
+  image:
+    repository: mysql
+    tag: "8.0"
+  storage: 5Gi
+  rootPassword: root
+  database: ecommerce
+
+backend:
+  image:
+    repository: chseshasaikrishna/ecommerce1-backend1
+    tag: v1
+  replicas: 2
+  port: 8080
+  nodePort: 30083
+
+frontend:
+  image:
+    repository: chseshasaikrishna/ecommerce1-frontend1
+    tag: v1
+  replicas: 2
+  port: 8080
+  nodePort: 30082
+
+ingress:
+  enabled: true
+  host: ecommerce.local
+
+autoscaling:
+  backend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
+
+  frontend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 60
+
+serviceAccount:
+  create: true
+  name: ""
+
+httpRoute:
+  enabled: false
